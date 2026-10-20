@@ -14,7 +14,9 @@ async function check() {
          return { ok: false, reason: `missing: ${missing.join(', ')}` };
 
       const supabase = createClient(url, key);
-      const { error } = await supabase.from('items').select('id').limit(1);
+      const { error } = await supabase
+         .from('keepalive')
+         .upsert({ id: 1, last_ping: new Date().toISOString() });
       if (error) return { ok: false, reason: error.message };
 
       return { ok: true };
@@ -25,9 +27,10 @@ async function check() {
       };
    }
 }
+
 export async function GET() {
    const result = await check();
-   return Response.json(result, { status: result.ok ? 200 : 503 });
+   return Response.json({ ok: result.ok }, { status: result.ok ? 200 : 503 });
 }
 
 export async function HEAD() {
