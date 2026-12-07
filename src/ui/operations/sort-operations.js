@@ -20,8 +20,8 @@ function SortOperations() {
             options={[
                { value: 'created_at-asc', label: 'Newest' },
                { value: 'created_at-desc', label: 'Oldest' },
-               { value: 'name-asc', label: 'Ascending' },
-               { value: 'name-desc', label: 'Descending' },
+               { value: 'name-asc', label: 'A to Z' },
+               { value: 'name-desc', label: 'Z to A' },
                { value: 'price-desc', label: 'High price' },
                { value: 'price-asc', label: 'Low price' },
                {
