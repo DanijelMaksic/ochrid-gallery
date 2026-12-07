@@ -18,15 +18,15 @@ function SortOperations() {
          <SortBy
             sortField="sort"
             options={[
-               { value: 'created_at-asc', label: 'Date (latest)' },
-               { value: 'created_at-desc', label: 'Date (oldest)' },
-               { value: 'name-asc', label: 'Name (A-Z)' },
-               { value: 'name-desc', label: 'Name (Z-A)' },
-               { value: 'price-asc', label: 'Price (Low- High)' },
-               { value: 'price-desc', label: 'Price (High - Low)' },
+               { value: 'created_at-asc', label: 'Newest' },
+               { value: 'created_at-desc', label: 'Oldest' },
+               { value: 'name-asc', label: 'Ascending' },
+               { value: 'name-desc', label: 'Descending' },
+               { value: 'price-desc', label: 'High price' },
+               { value: 'price-asc', label: 'Low price' },
                {
                   value: 'sales-desc',
-                  label: 'Most Popular',
+                  label: 'Most popular',
                },
             ]}
          />
